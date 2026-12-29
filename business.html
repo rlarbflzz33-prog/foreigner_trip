@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>For Business | Hello Korea Tours</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="business">
+
+<header class="site-header" id="site-header"></header>
+
+<main>
+  <section class="biz" id="business">
+    <div class="wrap">
+      <h1 data-i18n="bizTitle" style="text-align:center"></h1>
+      <p class="sub" data-i18n="bizSub"></p>
+      <ul class="services">
+        <li><span aria-hidden="true">🏆</span><strong data-i18n="s1t"></strong><p data-i18n="s1d"></p></li>
+        <li><span aria-hidden="true">🏭</span><strong data-i18n="s2t"></strong><p data-i18n="s2d"></p></li>
+        <li><span aria-hidden="true">🤝</span><strong data-i18n="s3t"></strong><p data-i18n="s3d"></p></li>
+        <li><span aria-hidden="true">🎤</span><strong data-i18n="s4t"></strong><p data-i18n="s4d"></p></li>
+      </ul>
+
+      <h3 data-i18n="supportTitle"></h3>
+      <ul class="support">
+        <li data-i18n="sup1"></li>
+        <li data-i18n="sup2"></li>
+        <li data-i18n="sup3"></li>
+        <li data-i18n="sup4"></li>
+      </ul>
+
+      <h3 data-i18n="processTitle"></h3>
+      <ol class="steps">
+        <li><strong data-i18n="p1t"></strong><p data-i18n="p1d"></p></li>
+        <li><strong data-i18n="p2t"></strong><p data-i18n="p2d"></p></li>
+        <li><strong data-i18n="p3t"></strong><p data-i18n="p3d"></p></li>
+        <li><strong data-i18n="p4t"></strong><p data-i18n="p4d"></p></li>
+        <li><strong data-i18n="p5t"></strong><p data-i18n="p5d"></p></li>
+      </ol>
+
+      <h3 data-i18n="casesTitle"></h3>
+      <ul class="cases">
+        <li><span class="example" data-i18n="example"></span><strong data-i18n="c1t"></strong><p data-i18n="c1d"></p></li>
+        <li><span class="example" data-i18n="example"></span><strong data-i18n="c2t"></strong><p data-i18n="c2d"></p></li>
+        <li><span class="example" data-i18n="example"></span><strong data-i18n="c3t"></strong><p data-i18n="c3d"></p></li>
+      </ul>
+
+      <h3 data-i18n="clientsTitle"></h3>
+      <p class="sub" data-i18n="clientsNote"></p>
+      <ul class="logos">
+        <li data-i18n="logoA"></li>
+        <li data-i18n="logoB"></li>
+        <li data-i18n="logoC"></li>
+        <li data-i18n="logoD"></li>
+      </ul>
+
+      <h3 data-i18n="formTitle"></h3>
+      <form class="quote" id="quote">
+        <label><span data-i18n="fCompany"></span><input name="company" autocomplete="organization"></label>
+        <label><span data-i18n="fCountry"></span><input name="country" autocomplete="country-name"></label>
+        <label><span data-i18n="fPeople"></span><input name="people" type="number" min="1"></label>
+        <div class="date" id="datepicker">
+          <span data-i18n="fDate"></span>
+          <input name="date" type="hidden">
+          <button type="button" class="date-toggle" aria-expanded="false"></button>
+          <div class="calendar" hidden></div>
+        </div>
+        <label class="full"><span data-i18n="fPurpose"></span><textarea name="purpose" rows="4"></textarea></label>
+        <button class="btn full" data-i18n="contactBtn"></button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer" id="site-footer"></footer>
+
+<script src="common.js"></script>
+</body>
+</html>
