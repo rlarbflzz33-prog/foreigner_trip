@@ -1,6 +1,8 @@
 // Shared by every page: text, product data, header, footer and behaviour
 const UI = {
   en: {
+    fromPrice:"From {price}",
+    addCart:"Add to cart",
     menu:"Menu", strengthsTitle:"Why companies choose us",
     k1t:"Fast response", k1d:"We reply within 1 business day.",
     k2t:"Languages", k2d:"English, Vietnamese and Indonesian.",
@@ -54,6 +56,8 @@ const UI = {
     quoteSoon:"Quote requests are coming soon."
   },
   ko: {
+    fromPrice:"{price}부터",
+    addCart:"장바구니 담기",
     menu:"메뉴", strengthsTitle:"기업 고객이 선택하는 이유",
     k1t:"빠른 응답", k1d:"영업일 1일 이내에 답변드립니다.",
     k2t:"지원 언어", k2d:"영어, 베트남어, 인도네시아어를 지원합니다.",
@@ -225,22 +229,42 @@ document.body.insertAdjacentHTML("beforeend", `<dialog id="modal">
   <form method="dialog"><button class="btn" data-i18n="close"></button></form>
 </dialog>`);
 
+// Anchor id, so the home page can link to one tour on tours.html
+const slug = t => t.en[0].toLowerCase().replace(/[^a-z0-9]+/g, "-");
+
+// Home page tile: photo with region, name and starting price; the whole tile is a link
+function tile(t, ui, index) {
+  const [name, region] = t[lang];
+  return `<a class="tile" href="tours.html#${slug(t)}">
+    <img src="${imgUrl(t)}" alt="">
+    ${index === 0 && t.badge ? `<span class="badge ${t.badge}">${BADGES[t.badge]}</span>` : ""}
+    <span class="tile-text">
+      <span class="tile-region">${region}</span>
+      <strong>${name}</strong>
+      <span>${ui.fromPrice.replace("{price}", "₩" + t.price.toLocaleString("en-US"))}</span>
+    </span>
+  </a>`;
+}
+
 function card(t, ui) {
   const [name, region, desc, duration, includes, tags] = t[lang];
-  return `<article class="card">
+  return `<article class="card" id="${slug(t)}">
     <div class="photo">
       <img src="${t.img || imgUrl(t)}" alt="${name}" loading="lazy">
       ${t.badge ? `<span class="badge ${t.badge}">${BADGES[t.badge]}</span>` : ""}
     </div>
     <div class="body">
-      <p class="region">📍 ${region}</p>
+      <p class="region"><svg class="pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>${region}</p>
       <h3>${name}</h3>
       <p class="desc">${desc}</p>
       <dl><dt>${ui.duration}</dt><dd>${duration}</dd><dt>${ui.includes}</dt><dd>${includes}</dd></dl>
       <ul class="tags">${tags.map(x => `<li>#${x}</li>`).join("")}</ul>
       <div class="foot">
         <p class="price">₩${t.price.toLocaleString("en-US")} <small>${ui.perPerson}</small></p>
-        <button type="button" class="btn book">${ui.book}</button>
+        <div class="actions">
+          <button type="button" class="btn book">${ui.book}</button>
+          <button type="button" class="btn-cart add-cart" data-id="${t.en[0]}">${ui.addCart}</button>
+        </div>
       </div>
     </div>
   </article>`;
@@ -265,7 +289,7 @@ function render() {
   document.querySelectorAll("[data-i18n]").forEach(el => el.textContent = ui[el.dataset.i18n]);
   document.querySelectorAll("[data-lang]").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
   document.querySelectorAll("[data-grid]").forEach(el =>
-    el.innerHTML = LISTS[el.dataset.grid].map(t => card(t, ui)).join(""));
+    el.innerHTML = LISTS[el.dataset.grid].map((t, i) => el.dataset.grid === "featured" ? tile(t, ui, i) : card(t, ui)).join(""));
   if (photos.length) $("credits").innerHTML = photos.map(t =>
     `<li><a href="${pageUrl(t)}" target="_blank" rel="noopener">${t[lang][0]}</a> — ${t.author} (<a href="${licenseUrl(t.license)}" target="_blank" rel="noopener">${t.license}</a>)</li>`
   ).join("");
@@ -291,7 +315,7 @@ function createPicker(box) {
     const ui = UI[lang], locale = lang === "ko" ? "ko-KR" : "en-US";
     const format = (d, options) => new Intl.DateTimeFormat(locale, options).format(d);
     const picked = input.value ? new Date(input.value + "T00:00") : null;
-    toggle.textContent = "📅 " + (picked ? format(picked, { dateStyle:"long" }) : ui.pickDate);
+    toggle.innerHTML = '<svg class="cal-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>' + (picked ? format(picked, { dateStyle:"long" }) : ui.pickDate);
     const y = shown.getFullYear(), m = shown.getMonth();
     const weekdays = Array.from({ length:7 }, (_, i) => `<span>${format(new Date(2023, 0, 1 + i), { weekday:"short" })}</span>`); // 2023-01-01 is a Sunday
     const blanks = Array(new Date(y, m, 1).getDay()).fill("<span></span>");
@@ -325,7 +349,7 @@ function createPicker(box) {
 const picker = $("datepicker") ? createPicker($("datepicker")) : null;
 
 if ($("hero")) $("hero").style.backgroundImage =
-  `linear-gradient(rgba(10,20,45,.55),rgba(10,20,45,.55)), url("${imgUrl(TOURS[0])}")`;
+  `linear-gradient(color-mix(in srgb, var(--navy) 55%, transparent),color-mix(in srgb, var(--navy) 55%, transparent)), url("${imgUrl(TOURS[0])}")`;
 document.querySelectorAll("[data-lang]").forEach(b => b.addEventListener("click", () => {
   lang = b.dataset.lang;
   saveLang(lang);
@@ -370,3 +394,5 @@ if ($("quote")) {
 // Pages restored by the Back button re-read the saved language
 window.addEventListener("pageshow", e => { if (e.persisted) { lang = savedLang(); render(); } });
 render();
+// Cards are drawn by script, so jump to a linked card after they exist
+if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior:"instant" });

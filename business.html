@@ -6,38 +6,80 @@
 <title>For Business | Hello Korea Tours</title>
 <link rel="stylesheet" href="style.css">
 <style>
-  /* Lounge palette for this page only: warm beige, cream cards, navy and a little champagne gold */
-  :root { --gold:#c9ae7c; --cream:#fffcf4; --edge:#e8dfcc; }
+  /* Business page layout. Colours come from the palette in style.css:
+     same ivory/white as other pages, with more navy in the banner and the timeline. */
 
-  .biz.white, .biz.tint { background:var(--bg); }
+  .biz { padding:64px 0; }
+  .biz.white { background:var(--white); }
+  .biz.ivory { background:var(--ivory); }
+  .biz h2 { margin-bottom:36px; }
+  .biz h2::after { content:""; display:block; width:44px; height:1px; margin:12px auto 0; background:var(--navy-soft); }
+  .page-head.biz-head .btn { margin-top:22px; background:var(--white); color:var(--navy); }
 
-  .biz h3::after { content:""; display:block; width:44px; height:2px; margin:12px auto 0; background:var(--gold); }
+  /* Cards: same shape as the product cards on the other pages */
+  .services li, .support li, .cases li { background:var(--white); border:1px solid var(--navy-soft); border-radius:14px; text-align:left; transition:transform .25s ease, box-shadow .25s ease; }
+  .services li:hover, .support li:hover, .cases li:hover { transform:translateY(-4px); box-shadow:0 12px 28px color-mix(in srgb, var(--navy) 10%, transparent); }
+  .ico { background:color-mix(in srgb, var(--navy) 10%, transparent); color:var(--navy); }
+  .services strong, .support strong, .cases strong { display:block; color:var(--navy); }
 
-  .services li, .support li, .cases li, .quote, .calendar { background:var(--cream); border:1px solid var(--edge); }
-  .services li, .support li, .cases li, .quote { border-top:2px solid var(--gold); }
-  .quote input, .quote textarea, .date-toggle { background:#fffefa; }
-  .ico { background:#f3edde; }
+  /* Services: bento grid, incentive travel large and three small */
+  .services.bento { grid-template-columns:1fr; gap:24px; }
+  .bento li { padding:0; overflow:hidden; display:flex; flex-direction:column; }
+  .bento .text { padding:18px; }
+  .bento .ico { background:var(--white); position:absolute; left:12px; bottom:12px; width:40px; height:40px; padding:9px; margin:0; box-shadow:0 2px 8px color-mix(in srgb, var(--navy) 10%, transparent); }
+  @media (min-width:640px) {
+    .bento li:not(:first-child) { flex-direction:row; align-items:center; }
+    .bento li:not(:first-child) .photo { width:200px; flex:none; align-self:stretch; aspect-ratio:auto; min-height:134px; }
+  }
+  @media (min-width:1024px) {
+    .services.bento { grid-template-columns:1.15fr 1fr; grid-template-rows:repeat(3,1fr); }
+    .bento li:first-child { grid-row:1 / 4; }
+    .bento li:first-child .photo { flex:1; aspect-ratio:auto; min-height:340px; }
+    .bento li:first-child strong { font-size:1.35rem; }
+  }
 
-  .services strong, .cases strong, .cases dt, .support li { color:var(--text); }
-  .example { color:var(--muted); border-color:var(--edge); }
+  /* Tailored support: 2 x 2 */
+  .support { grid-template-columns:1fr; gap:24px; }
+  @media (min-width:640px) { .support { grid-template-columns:repeat(2,1fr); } }
+  .support li { display:flex; align-items:center; justify-content:flex-start; gap:16px; padding:22px; font-weight:400; color:var(--text); }
+  .support .ico { width:52px; height:52px; padding:13px; }
 
-  .steps li::before { border:1.5px solid var(--gold); }
-  .biz-head .btn { background:var(--cream); color:var(--text); }
+  /* How it works: timeline */
+  .biz.navy { background:var(--navy); }
+  .biz.navy h2 { color:var(--white); }
+  .biz.navy h2::after { background:color-mix(in srgb, var(--white) 40%, transparent); }
+  .biz.navy .steps { grid-template-columns:repeat(5,1fr); gap:0; }
+  .biz.navy .steps li { position:relative; background:none; border:0; padding:0 10px; text-align:center; color:color-mix(in srgb, var(--white) 82%, transparent); }
+  .biz.navy .steps li::before { margin:0 auto 14px; width:46px; height:46px; background:color-mix(in srgb, var(--navy) 85%, var(--white)); border:2px solid var(--white); color:var(--white); }
+  .biz.navy .steps li:not(:last-child)::after { content:""; position:absolute; top:23px; left:calc(50% + 31px); width:calc(100% - 62px); height:1px; background:color-mix(in srgb, var(--white) 40%, transparent); }
+  @media (max-width:767px) {
+    .biz.navy .steps { grid-template-columns:1fr; }
+    .biz.navy .steps li { min-height:104px; padding:8px 0 22px 66px; text-align:left; }
+    .biz.navy .steps li::before { position:absolute; left:0; top:0; margin:0; }
+    .biz.navy .steps li:not(:last-child)::after { top:54px; bottom:8px; left:23px; width:1px; height:auto; }
+  }
 
-  .quote .btn { transition:transform .25s ease, box-shadow .25s ease; }
-  .quote .btn::after { content:"→"; display:inline-block; max-width:0; opacity:0; overflow:hidden; vertical-align:bottom; transition:max-width .25s ease, opacity .25s ease, margin .25s ease; }
-  .quote .btn:hover, .quote .btn:focus-visible { background:var(--navy); transform:translateY(-3px); box-shadow:0 10px 22px rgba(20,40,75,.25); }
-  .quote .btn:hover::after, .quote .btn:focus-visible::after { max-width:1.5em; margin-left:8px; opacity:1; }
-  @media (prefers-reduced-motion:reduce) { .quote .btn, .quote .btn::after { transition:none; } }
+  /* Case studies */
+  .cases { gap:24px; }
+  .cases li { border-left:1px solid var(--navy-soft); padding:22px; }
+  .example { color:var(--navy); border-color:var(--navy-soft); }
+  .meta { display:block; font-size:.8rem; font-weight:700; color:var(--navy); margin-bottom:4px; }
+  .cases dt { color:var(--navy); font-size:.8rem; }
+  .cases dd ul { list-style:none; }
+  .cases .program li, .cases .program li:hover { background:none; border:0; border-radius:0; padding:0; transform:none; box-shadow:none; color:var(--text); }
 
-  /* Service cards with photos: same photo ratio and card width as the Tours page */
-  .services.with-photos { grid-template-columns:1fr; gap:24px; }
-  @media (min-width:640px) { .services.with-photos { grid-template-columns:repeat(2,1fr); } }
-  @media (min-width:1024px) { .services.with-photos { grid-template-columns:repeat(2,351px); justify-content:center; } }
-  .with-photos li { padding:0 0 20px; overflow:hidden; }
-  .with-photos strong, .with-photos p { padding:0 18px; }
-  .with-photos strong { margin-top:16px; }
-  .with-photos .ico { position:absolute; left:12px; bottom:12px; width:44px; height:44px; padding:10px; margin:0; background:var(--cream); box-shadow:0 2px 8px rgba(0,0,0,.25); }
+  /* Quote form */
+  .quote { background:var(--white); border:1px solid var(--navy-soft); border-radius:14px; }
+  .quote .btn { background:var(--red); transition:transform .25s ease, box-shadow .25s ease, filter .25s ease; }
+  .quote .btn:hover, .quote .btn:focus-visible { transform:translateY(-3px); box-shadow:0 10px 22px color-mix(in srgb, var(--navy) 10%, transparent); }
+  .quote .req > span::after, .quote .error { color:var(--navy); }
+  .quote .error::before { content:"⚠\FE0E  "; }
+  .quote .invalid input, .quote .invalid .date-toggle { border:1px solid var(--navy); background:color-mix(in srgb, var(--navy) 8%, transparent); }
+
+  /* Sections fade in as they scroll into view */
+  .reveal { opacity:0; transform:translateY(24px); transition:opacity .6s ease, transform .6s ease; }
+  .reveal.shown { opacity:1; transform:none; }
+  @media (prefers-reduced-motion:reduce) { .services li, .support li, .cases li, .quote .btn { transition:none; } }
 </style>
 </head>
 <body data-page="business">
@@ -51,32 +93,32 @@
     <a class="btn" href="#quote-section" data-i18n="formTitle"></a>
   </div>
 
-  <section class="biz white">
+  <section class="biz ivory">
     <div class="wrap">
-      <ul class="services with-photos">
-        <li><div class="photo"><img src="images/biz-incentive.jpg" alt="" loading="lazy"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H4v1a4 4 0 0 0 4 4M16 6h4v1a4 4 0 0 1-4 4M12 13v4M8 21h8M9 21l1-4h4l1 4"/></svg></div><strong data-i18n="s1t"></strong><p data-i18n="s1d"></p></li>
-        <li><div class="photo"><img src="images/biz-training.jpg" alt="" loading="lazy"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M4 21V9l6 4V9l6 4V4h4v17M8 17h2M13 17h2"/></svg></div><strong data-i18n="s2t"></strong><p data-i18n="s2d"></p></li>
-        <li><div class="photo"><img src="images/biz-team.jpg" alt="" loading="lazy"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M2 20a6 6 0 0 1 12 0M14.5 15a5 5 0 0 1 7.500 5"/></svg></div><strong data-i18n="s3t"></strong><p data-i18n="s3d"></p></li>
-        <li><div class="photo"><img src="images/biz-conference.jpg" alt="" loading="lazy"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8"/></svg></div><strong data-i18n="s4t"></strong><p data-i18n="s4d"></p></li>
+      <ul class="services bento">
+        <li><div class="photo"><img src="images/biz-incentive.jpg" alt="" loading="lazy"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H4v1a4 4 0 0 0 4 4M16 6h4v1a4 4 0 0 1-4 4M12 13v4M8 21h8M9 21l1-4h4l1 4"/></svg></div><div class="text"><strong data-i18n="s1t"></strong><p data-i18n="s1d"></p></div></li>
+        <li><div class="photo"><img src="images/biz-training.jpg" alt="" loading="lazy"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M4 21V9l6 4V9l6 4V4h4v17M8 17h2M13 17h2"/></svg></div><div class="text"><strong data-i18n="s2t"></strong><p data-i18n="s2d"></p></div></li>
+        <li><div class="photo"><img src="images/biz-team.jpg" alt="" loading="lazy"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M2 20a6 6 0 0 1 12 0M14.5 15a5 5 0 0 1 7.500 5"/></svg></div><div class="text"><strong data-i18n="s3t"></strong><p data-i18n="s3d"></p></div></li>
+        <li><div class="photo"><img src="images/biz-conference.jpg" alt="" loading="lazy"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8"/></svg></div><div class="text"><strong data-i18n="s4t"></strong><p data-i18n="s4d"></p></div></li>
       </ul>
     </div>
   </section>
 
-  <section class="biz tint">
+  <section class="biz white">
     <div class="wrap">
-      <h3 data-i18n="supportTitle"></h3>
+      <h2 data-i18n="supportTitle"></h2>
       <ul class="support">
-        <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg><span data-i18n="sup1"></span></li>
-        <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M3 11h18M12 5v6M7 17v2M17 17v2"/></svg><span data-i18n="sup2"></span></li>
-        <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19V6M3 14h18v5M21 14v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11" r="1.5"/></svg><span data-i18n="sup3"></span></li>
-        <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4h10v17M15 9h4v12M3 21h18M8 8h4M8 12h4M8 16h4"/></svg><span data-i18n="sup4"></span></li>
+        <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg><div><strong data-i18n="sup1"></strong><p data-i18n="sup1d"></p></div></li>
+        <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M3 11h18M12 5v6M7 17v2M17 17v2"/></svg><div><strong data-i18n="sup2"></strong><p data-i18n="sup2d"></p></div></li>
+        <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19V6M3 14h18v5M21 14v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11" r="1.5"/></svg><div><strong data-i18n="sup3"></strong><p data-i18n="sup3d"></p></div></li>
+        <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4h10v17M15 9h4v12M3 21h18M8 8h4M8 12h4M8 16h4"/></svg><div><strong data-i18n="sup4"></strong><p data-i18n="sup4d"></p></div></li>
       </ul>
     </div>
   </section>
 
   <section class="biz navy">
     <div class="wrap">
-      <h3 data-i18n="processTitle"></h3>
+      <h2 data-i18n="processTitle"></h2>
       <ol class="steps">
         <li><strong data-i18n="p1t"></strong><p data-i18n="p1d"></p></li>
         <li><strong data-i18n="p2t"></strong><p data-i18n="p2d"></p></li>
@@ -87,20 +129,20 @@
     </div>
   </section>
 
-  <section class="biz tint">
+  <section class="biz ivory">
     <div class="wrap">
-      <h3 data-i18n="casesTitle"></h3>
+      <h2 data-i18n="casesTitle"></h2>
       <ul class="cases">
-        <li><span class="example" data-i18n="example"></span><strong data-i18n="c1t"></strong><p data-i18n="c1d"></p><dl><dt data-i18n="program"></dt><dd data-i18n="c1p"></dd><dt data-i18n="used"></dt><dd data-i18n="c1s"></dd></dl></li>
-        <li><span class="example" data-i18n="example"></span><strong data-i18n="c2t"></strong><p data-i18n="c2d"></p><dl><dt data-i18n="program"></dt><dd data-i18n="c2p"></dd><dt data-i18n="used"></dt><dd data-i18n="c2s"></dd></dl></li>
-        <li><span class="example" data-i18n="example"></span><strong data-i18n="c3t"></strong><p data-i18n="c3d"></p><dl><dt data-i18n="program"></dt><dd data-i18n="c3p"></dd><dt data-i18n="used"></dt><dd data-i18n="c3s"></dd></dl></li>
+        <li><span class="example" data-i18n="example"></span><span class="meta" data-i18n="c1m"></span><strong data-i18n="c1t"></strong><p data-i18n="c1d"></p><dl><dt data-i18n="program"></dt><dd><ul class="program"><li data-i18n="c1p1"></li><li data-i18n="c1p2"></li><li data-i18n="c1p3"></li></ul></dd><dt data-i18n="used"></dt><dd data-i18n="c1s"></dd></dl></li>
+        <li><span class="example" data-i18n="example"></span><span class="meta" data-i18n="c2m"></span><strong data-i18n="c2t"></strong><p data-i18n="c2d"></p><dl><dt data-i18n="program"></dt><dd><ul class="program"><li data-i18n="c2p1"></li><li data-i18n="c2p2"></li></ul></dd><dt data-i18n="used"></dt><dd data-i18n="c2s"></dd></dl></li>
+        <li><span class="example" data-i18n="example"></span><span class="meta" data-i18n="c3m"></span><strong data-i18n="c3t"></strong><p data-i18n="c3d"></p><dl><dt data-i18n="program"></dt><dd><ul class="program"><li data-i18n="c3p1"></li><li data-i18n="c3p2"></li><li data-i18n="c3p3"></li></ul></dd><dt data-i18n="used"></dt><dd data-i18n="c3s"></dd></dl></li>
       </ul>
     </div>
   </section>
 
   <section class="biz white">
     <div class="wrap">
-      <h3 data-i18n="strengthsTitle"></h3>
+      <h2 data-i18n="strengthsTitle"></h2>
       <ul class="services">
         <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg><strong data-i18n="k1t"></strong><p data-i18n="k1d"></p></li>
         <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><strong data-i18n="k2t"></strong><p data-i18n="k2d"></p></li>
@@ -110,9 +152,9 @@
     </div>
   </section>
 
-  <section class="biz tint" id="quote-section">
+  <section class="biz ivory" id="quote-section">
     <div class="wrap">
-      <h3 data-i18n="formTitle"></h3>
+      <h2 data-i18n="formTitle"></h2>
       <form class="quote" id="quote" novalidate>
         <p class="full hint" data-i18n="reqHint"></p>
         <label class="req"><span data-i18n="fCompany"></span>
@@ -154,5 +196,34 @@
 <footer class="site-footer" id="site-footer"></footer>
 
 <script src="common.js"></script>
+<script>
+// Text that only this page needs, added to the shared dictionary
+Object.assign(UI.en, {
+  sup1d:"Guides who interpret on visits and at meetings.", sup2d:"Buses and vans reserved for your group.",
+  sup3d:"Rooms and meals booked for the whole team.", sup4d:"We contact host companies and set the schedule.",
+  c1m:"40 people · 4 days · Seoul & Jeju", c2m:"25 people · 3 days · Gyeonggi", c3m:"60 people · 2 days · Busan"
+});
+Object.assign(UI.ko, {
+  sup1d:"기업 방문과 회의에서 통역을 돕습니다.", sup2d:"단체 전용 버스와 밴을 준비합니다.",
+  sup3d:"전 인원의 객실과 식사를 예약합니다.", sup4d:"방문 기업에 연락해 일정을 조율합니다.",
+  c1m:"40명 · 4일 · 서울·제주", c2m:"25명 · 3일 · 경기", c3m:"60명 · 2일 · 부산"
+});
+// Show each program as one line per activity
+for (const ui of [UI.en, UI.ko])
+  for (const c of ["c1", "c2", "c3"]) ui[c + "p"].split(", ").forEach((line, i) =>
+    ui[`${c}p${i + 1}`] = line.charAt(0).toUpperCase() + line.slice(1));
+render();
+
+// Fade sections in on scroll
+if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const observer = new IntersectionObserver(entries => entries.forEach(({ target, isIntersecting }) => {
+    if (!isIntersecting) return;
+    target.classList.add("shown");
+    target.addEventListener("transitionend", e => { if (e.target === target) target.classList.remove("reveal", "shown"); });
+    observer.unobserve(target);
+  }), { rootMargin:"0px 0px -60px 0px" });
+  document.querySelectorAll("section.biz").forEach(s => { s.classList.add("reveal"); observer.observe(s); });
+}
+</script>
 </body>
 </html>
