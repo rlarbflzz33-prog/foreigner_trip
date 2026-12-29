@@ -1,6 +1,17 @@
 // Shared by every page: text, product data, header, footer and behaviour
 const UI = {
   en: {
+    menu:"Menu", strengthsTitle:"Why companies choose us",
+    k1t:"Fast response", k1d:"We reply within 1 business day.",
+    k2t:"Languages", k2d:"English, Vietnamese and Indonesian.",
+    k3t:"Easy payment", k3d:"International bank transfer and invoicing available.",
+    k4t:"Group size", k4d:"Programs start from 10 people.",
+    program:"Program", used:"Services used",
+    c1p:"Palace hanbok tour, gala dinner, Jeju sunrise hike", c1s:"Interpreter guide, private bus, hotel and restaurant booking",
+    c2p:"Smart factory visits, seminar with Korean staff", c2s:"Company visit arrangement, interpreter guide, private vehicle",
+    c3p:"Conference, cooking class team building, night cruise", c3s:"Venue support, group hotel booking, private bus",
+    reqHint:"* Required", fName:"Contact person", fEmail:"Email", fWhatsapp:"WhatsApp (optional)",
+    errRequired:"This field is required.", errEmail:"Enter a valid email address.", errPeople:"Enter 10 people or more.",
     navHome:"Home", navTours:"Tours", navK:"K-Culture", navExp:"Experiences", navBiz:"For Business", navFaq:"FAQ",
     featuredTitle:"Recommended tours", featuredSub:"Our best sellers", allTours:"See all 10 tours",
     kTitle:"K-Culture", kSub:"Step into the world of K-pop, K-drama and K-beauty",
@@ -39,12 +50,21 @@ const UI = {
     c1t:"IT company A · Vietnam", c1d:"40 people, 4-day incentive trip to Seoul and Jeju.",
     c2t:"Manufacturer B · Indonesia", c2d:"25 people, 3-day smart factory benchmarking visit.",
     c3t:"Trading company C · Germany", c3d:"60 people, 2-day conference and team building in Busan.",
-    clientsTitle:"Our clients", clientsNote:"Example logo placeholders, not real clients.",
-    logoA:"Sample Logo A", logoB:"Sample Logo B", logoC:"Sample Logo C", logoD:"Sample Logo D",
     formTitle:"Request a quote", fCompany:"Company name", fCountry:"Country", fPeople:"Number of people", fDate:"Preferred date", fPurpose:"Purpose of visit",
     quoteSoon:"Quote requests are coming soon."
   },
   ko: {
+    menu:"메뉴", strengthsTitle:"기업 고객이 선택하는 이유",
+    k1t:"빠른 응답", k1d:"영업일 1일 이내에 답변드립니다.",
+    k2t:"지원 언어", k2d:"영어, 베트남어, 인도네시아어를 지원합니다.",
+    k3t:"간편한 결제", k3d:"해외 송금과 인보이스 발행이 가능합니다.",
+    k4t:"진행 인원", k4d:"최소 10명부터 진행할 수 있습니다.",
+    program:"진행 프로그램", used:"이용 서비스",
+    c1p:"고궁 한복 투어, 갈라 디너, 제주 해돋이 트레킹", c1s:"통역 가이드, 전용 버스, 숙소·식당 예약",
+    c2p:"스마트 공장 견학, 한국 실무자 세미나", c2s:"기업 방문 섭외, 통역 가이드, 전용 차량",
+    c3p:"콘퍼런스, 쿠킹 클래스 팀 빌딩, 야간 크루즈", c3s:"행사장 지원, 단체 숙소 예약, 전용 버스",
+    reqHint:"* 필수 입력", fName:"담당자 이름", fEmail:"이메일", fWhatsapp:"WhatsApp (선택)",
+    errRequired:"필수 입력 항목입니다.", errEmail:"올바른 이메일 주소를 입력해 주세요.", errPeople:"10명 이상 입력해 주세요.",
     navHome:"홈", navTours:"투어", navK:"K-컬처", navExp:"체험", navBiz:"기업 고객", navFaq:"FAQ",
     featuredTitle:"추천 상품", featuredSub:"가장 많이 찾는 인기 투어", allTours:"투어 10개 모두 보기",
     kTitle:"K-컬처", kSub:"K팝, K드라마, K뷰티의 세계로",
@@ -83,8 +103,6 @@ const UI = {
     c1t:"IT 기업 A사 · 베트남", c1d:"40명, 서울·제주 4일 인센티브 여행",
     c2t:"제조 기업 B사 · 인도네시아", c2d:"25명, 3일 스마트 공장 벤치마킹 방문",
     c3t:"무역 기업 C사 · 독일", c3d:"60명, 부산 2일 콘퍼런스 및 팀 빌딩",
-    clientsTitle:"고객사", clientsNote:"예시용 로고 자리이며 실제 고객사가 아닙니다.",
-    logoA:"예시 로고 A", logoB:"예시 로고 B", logoC:"예시 로고 C", logoD:"예시 로고 D",
     formTitle:"견적 문의", fCompany:"회사명", fCountry:"국가", fPeople:"인원", fDate:"희망 날짜", fPurpose:"방문 목적",
     quoteSoon:"견적 문의 기능은 준비 중입니다"
   }
@@ -125,37 +143,37 @@ const TOURS = [
 ];
 
 const KCULTURE = [
-  { icon:"💃", badge:"best", price:55000,
+  { img:"images/k-dance.jpg", badge:"best", price:55000,
     en:["K-Pop Dance Class","Seoul","Learn a choreography in a real practice studio.","3 hours","Instructor, studio, video",["Friends","Solo"]],
     ko:["K팝 댄스 클래스","서울","연습실에서 K팝 안무를 배워 보세요.","3시간","강사, 연습실, 영상 촬영",["친구","혼자 여행"]] },
-  { icon:"🎬", price:85000,
+  { img:"images/k-drama.jpg", price:85000,
     en:["K-Drama Location Tour","Seoul & Gyeonggi","Visit streets and cafés seen in popular dramas.","Full day","Guide, transport, photos",["Couples","Friends"]],
     ko:["K드라마 촬영지 투어","서울·경기","드라마에 나온 거리와 카페를 찾아가요.","하루","가이드, 왕복 차량, 사진 촬영",["커플","친구"]] },
-  { icon:"💄", badge:"new", price:70000,
+  { img:"images/k-beauty.jpg", badge:"new", price:70000,
     en:["K-Beauty Makeover","Seoul","Find your colors and get a Korean-style makeup look.","Half day","Color analysis, makeup, photos",["Friends","Solo"]],
     ko:["K뷰티 메이크오버","서울","퍼스널 컬러를 찾고 한국식 메이크업을 받아요.","반나절","컬러 진단, 메이크업, 사진 촬영",["친구","혼자 여행"]] },
-  { icon:"🎮", price:30000,
+  { img:"images/k-esports.jpg", price:30000,
     en:["E-sports & PC Bang Night","Seoul","Play like a local in a Korean gaming lounge.","3 hours","Guide, PC time, snacks",["Friends","Solo"]],
     ko:["e스포츠·PC방 체험","서울","한국 PC방에서 현지인처럼 즐겨 보세요.","3시간","가이드, PC 이용, 간식",["친구","혼자 여행"]] }
 ];
 
 const EXPERIENCES = [
-  { icon:"🥬", badge:"best", price:50000,
+  { img:"images/exp-kimchi.jpg", badge:"best", price:50000,
     en:["Kimchi Making Class","Seoul","Make your own kimchi and take it home.","3 hours","Chef, ingredients, apron",["Families","Couples"]],
     ko:["김치 만들기 체험","서울","직접 담근 김치를 가져갈 수 있어요.","3시간","강사, 재료, 앞치마",["가족","커플"]] },
-  { icon:"🍲", price:65000,
+  { img:"images/exp-cooking.jpg", price:65000,
     en:["Korean Home Cooking","Seoul","Cook bibimbap and stew after a market visit.","Half day","Chef, ingredients, meal",["Couples","Solo"]],
     ko:["한식 쿠킹 클래스","서울","시장을 둘러본 뒤 비빔밥과 찌개를 만들어요.","반나절","강사, 재료, 식사",["커플","혼자 여행"]] },
-  { icon:"🥢", price:48000,
+  { img:"images/exp-market.jpg", price:48000,
     en:["Night Market Food Walk","Seoul","Taste street food with a local guide.","3 hours","Guide, tastings",["Friends","Solo"]],
     ko:["야시장 먹거리 투어","서울","현지 가이드와 길거리 음식을 맛봐요.","3시간","가이드, 시식",["친구","혼자 여행"]] },
-  { icon:"🍵", price:33000,
+  { img:"images/exp-tea.jpg", price:33000,
     en:["Traditional Tea Ceremony","Jeonju","Learn tea manners in a quiet hanok.","3 hours","Instructor, tea, sweets",["Couples","Solo"]],
     ko:["전통 다도 체험","전주","고즈넉한 한옥에서 차 예절을 배워요.","3시간","강사, 차, 다과",["커플","혼자 여행"]] },
-  { icon:"🏮", badge:"new", price:38000,
+  { img:"images/exp-hanji.jpg", badge:"new", price:38000,
     en:["Hanji Craft Workshop","Jeonju","Create a lantern from Korean paper.","3 hours","Instructor, materials",["Families","Friends"]],
     ko:["한지 공예 체험","전주","한지로 나만의 등을 만들어요.","3시간","강사, 재료",["가족","친구"]] },
-  { icon:"🛕", price:90000,
+  { img:"images/exp-temple.jpg", price:90000,
     en:["Temple Stay","Gyeongju","Spend a day practicing calm at a mountain temple.","Full day","Program, temple meals, lodging",["Solo","Couples"]],
     ko:["템플스테이","경주","산사에서 하루 동안 마음을 쉬어 가요.","하루","프로그램, 사찰 음식, 숙박",["혼자 여행","커플"]] }
 ];
@@ -186,12 +204,13 @@ let lang = savedLang();
 
 $("site-header").innerHTML = `<div class="bar">
   <a class="brand" href="index.html" data-i18n="siteName"></a>
-  <nav class="menu">${PAGES.map(([p, key]) =>
+  <nav class="menu" id="menu">${PAGES.map(([p, key]) =>
     `<a href="${p}.html" data-i18n="${key}"${p === page ? ' aria-current="page"' : ""}></a>`).join("")}</nav>
   <div class="lang" role="group" aria-label="Language">
     <button type="button" data-lang="en">EN</button>
     <button type="button" data-lang="ko">KR</button>
   </div>
+  <button type="button" class="burger" aria-controls="menu" aria-expanded="false"><span></span></button>
 </div>`;
 
 // Photos shown on this page, so the footer can credit them
@@ -210,7 +229,7 @@ function card(t, ui) {
   const [name, region, desc, duration, includes, tags] = t[lang];
   return `<article class="card">
     <div class="photo">
-      ${t.file ? `<img src="${imgUrl(t)}" alt="${name}" loading="lazy">` : `<div class="icon-photo" aria-hidden="true">${t.icon}</div>`}
+      <img src="${t.img || imgUrl(t)}" alt="${name}" loading="lazy">
       ${t.badge ? `<span class="badge ${t.badge}">${BADGES[t.badge]}</span>` : ""}
     </div>
     <div class="body">
@@ -227,6 +246,17 @@ function card(t, ui) {
   </article>`;
 }
 
+// Hamburger menu on phones
+const burger = document.querySelector(".burger");
+const openMenu = state => {
+  burger.setAttribute("aria-expanded", state);
+  $("menu").classList.toggle("open", state);
+};
+burger.addEventListener("click", () => openMenu(burger.getAttribute("aria-expanded") !== "true"));
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape" && $("menu").classList.contains("open")) { openMenu(false); burger.focus(); }
+});
+
 function render() {
   const ui = UI[lang];
   document.documentElement.lang = lang;
@@ -240,8 +270,7 @@ function render() {
     `<li><a href="${pageUrl(t)}" target="_blank" rel="noopener">${t[lang][0]}</a> — ${t.author} (<a href="${licenseUrl(t.license)}" target="_blank" rel="noopener">${t.license}</a>)</li>`
   ).join("");
   if (picker) picker.draw();
-  const menu = document.querySelector(".menu"), active = menu.querySelector('[aria-current="page"]');
-  menu.scrollLeft = active.offsetLeft - menu.offsetLeft - (menu.clientWidth - active.offsetWidth) / 2;
+  burger.setAttribute("aria-label", ui.menu);
 }
 
 function openModal(key) {
@@ -285,7 +314,7 @@ function createPicker(box) {
     const b = e.target.closest("button");
     if (!b) return;
     if (b.dataset.move) shown = new Date(shown.getFullYear(), shown.getMonth() + Number(b.dataset.move), 1);
-    else { input.value = b.dataset.date; open(false); toggle.focus(); }
+    else { input.value = b.dataset.date; showError(input, ""); open(false); toggle.focus(); }
     draw();
   });
   document.addEventListener("click", e => { if (!box.contains(e.target) && !e.target.closest(".lang")) open(false); });
@@ -303,7 +332,41 @@ document.querySelectorAll("[data-lang]").forEach(b => b.addEventListener("click"
   render();
 }));
 document.addEventListener("click", e => { if (e.target.closest(".book")) openModal("soon"); });
-if ($("quote")) $("quote").addEventListener("submit", e => { e.preventDefault(); openModal("quoteSoon"); });
+// Quote form: required fields show a red message in the chosen language
+function errorKey(input) {
+  const value = input.value.trim();
+  if (input.name === "date") return value ? "" : "errRequired";
+  if (input.name === "people" && (input.validity.badInput || (value && input.validity.rangeUnderflow) || input.validity.stepMismatch)) return "errPeople";
+  if (input.required && !value) return "errRequired";
+  if (input.type === "email" && value && input.validity.typeMismatch) return "errEmail";
+  return "";
+}
+function showError(input, key) {
+  const box = input.closest(".req");
+  if (!box) return;
+  const message = box.querySelector(".error");
+  if (key) {
+    message.dataset.i18n = key; // render() keeps it translated
+    message.textContent = UI[lang][key];
+  }
+  message.hidden = !key;
+  box.classList.toggle("invalid", Boolean(key));
+  (box.querySelector(".date-toggle") || input).setAttribute("aria-invalid", Boolean(key));
+}
+if ($("quote")) {
+  const form = $("quote"), required = [...form.querySelectorAll(".req input")];
+  form.addEventListener("submit", e => {
+    e.preventDefault();
+    required.forEach(input => showError(input, errorKey(input)));
+    const first = form.querySelector(".invalid");
+    if (first) first.querySelector(".date-toggle, input").focus();
+    else openModal("quoteSoon");
+  });
+  // Once a message is showing, update it as the visitor types
+  form.addEventListener("input", e => {
+    if (e.target.closest(".invalid")) showError(e.target, errorKey(e.target));
+  });
+}
 // Pages restored by the Back button re-read the saved language
 window.addEventListener("pageshow", e => { if (e.persisted) { lang = savedLang(); render(); } });
 render();

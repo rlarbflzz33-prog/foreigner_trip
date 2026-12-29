@@ -5,6 +5,40 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>For Business | Hello Korea Tours</title>
 <link rel="stylesheet" href="style.css">
+<style>
+  /* Lounge palette for this page only: warm beige, cream cards, navy and a little champagne gold */
+  :root { --gold:#c9ae7c; --cream:#fffcf4; --edge:#e8dfcc; }
+
+  .biz.white, .biz.tint { background:var(--bg); }
+
+  .biz h3::after { content:""; display:block; width:44px; height:2px; margin:12px auto 0; background:var(--gold); }
+
+  .services li, .support li, .cases li, .quote, .calendar { background:var(--cream); border:1px solid var(--edge); }
+  .services li, .support li, .cases li, .quote { border-top:2px solid var(--gold); }
+  .quote input, .quote textarea, .date-toggle { background:#fffefa; }
+  .ico { background:#f3edde; }
+
+  .services strong, .cases strong, .cases dt, .support li { color:var(--text); }
+  .example { color:var(--muted); border-color:var(--edge); }
+
+  .steps li::before { border:1.5px solid var(--gold); }
+  .biz-head .btn { background:var(--cream); color:var(--text); }
+
+  .quote .btn { transition:transform .25s ease, box-shadow .25s ease; }
+  .quote .btn::after { content:"→"; display:inline-block; max-width:0; opacity:0; overflow:hidden; vertical-align:bottom; transition:max-width .25s ease, opacity .25s ease, margin .25s ease; }
+  .quote .btn:hover, .quote .btn:focus-visible { background:var(--navy); transform:translateY(-3px); box-shadow:0 10px 22px rgba(20,40,75,.25); }
+  .quote .btn:hover::after, .quote .btn:focus-visible::after { max-width:1.5em; margin-left:8px; opacity:1; }
+  @media (prefers-reduced-motion:reduce) { .quote .btn, .quote .btn::after { transition:none; } }
+
+  /* Service cards with photos: same photo ratio and card width as the Tours page */
+  .services.with-photos { grid-template-columns:1fr; gap:24px; }
+  @media (min-width:640px) { .services.with-photos { grid-template-columns:repeat(2,1fr); } }
+  @media (min-width:1024px) { .services.with-photos { grid-template-columns:repeat(2,351px); justify-content:center; } }
+  .with-photos li { padding:0 0 20px; overflow:hidden; }
+  .with-photos strong, .with-photos p { padding:0 18px; }
+  .with-photos strong { margin-top:16px; }
+  .with-photos .ico { position:absolute; left:12px; bottom:12px; width:44px; height:44px; padding:10px; margin:0; background:var(--cream); box-shadow:0 2px 8px rgba(0,0,0,.25); }
+</style>
 </head>
 <body data-page="business">
 
@@ -14,15 +48,16 @@
   <div class="page-head biz-head">
     <h1 data-i18n="bizTitle"></h1>
     <p data-i18n="bizSub"></p>
+    <a class="btn" href="#quote-section" data-i18n="formTitle"></a>
   </div>
 
   <section class="biz white">
     <div class="wrap">
-      <ul class="services">
-        <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H4v1a4 4 0 0 0 4 4M16 6h4v1a4 4 0 0 1-4 4M12 13v4M8 21h8M9 21l1-4h4l1 4"/></svg><strong data-i18n="s1t"></strong><p data-i18n="s1d"></p></li>
-        <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M4 21V9l6 4V9l6 4V4h4v17M8 17h2M13 17h2"/></svg><strong data-i18n="s2t"></strong><p data-i18n="s2d"></p></li>
-        <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M2 20a6 6 0 0 1 12 0M14.5 15a5 5 0 0 1 7.500 5"/></svg><strong data-i18n="s3t"></strong><p data-i18n="s3d"></p></li>
-        <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8"/></svg><strong data-i18n="s4t"></strong><p data-i18n="s4d"></p></li>
+      <ul class="services with-photos">
+        <li><div class="photo"><img src="images/biz-incentive.jpg" alt="" loading="lazy"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H4v1a4 4 0 0 0 4 4M16 6h4v1a4 4 0 0 1-4 4M12 13v4M8 21h8M9 21l1-4h4l1 4"/></svg></div><strong data-i18n="s1t"></strong><p data-i18n="s1d"></p></li>
+        <li><div class="photo"><img src="images/biz-training.jpg" alt="" loading="lazy"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M4 21V9l6 4V9l6 4V4h4v17M8 17h2M13 17h2"/></svg></div><strong data-i18n="s2t"></strong><p data-i18n="s2d"></p></li>
+        <li><div class="photo"><img src="images/biz-team.jpg" alt="" loading="lazy"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M2 20a6 6 0 0 1 12 0M14.5 15a5 5 0 0 1 7.500 5"/></svg></div><strong data-i18n="s3t"></strong><p data-i18n="s3d"></p></li>
+        <li><div class="photo"><img src="images/biz-conference.jpg" alt="" loading="lazy"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8"/></svg></div><strong data-i18n="s4t"></strong><p data-i18n="s4d"></p></li>
       </ul>
     </div>
   </section>
@@ -56,38 +91,58 @@
     <div class="wrap">
       <h3 data-i18n="casesTitle"></h3>
       <ul class="cases">
-        <li><span class="example" data-i18n="example"></span><strong data-i18n="c1t"></strong><p data-i18n="c1d"></p></li>
-        <li><span class="example" data-i18n="example"></span><strong data-i18n="c2t"></strong><p data-i18n="c2d"></p></li>
-        <li><span class="example" data-i18n="example"></span><strong data-i18n="c3t"></strong><p data-i18n="c3d"></p></li>
+        <li><span class="example" data-i18n="example"></span><strong data-i18n="c1t"></strong><p data-i18n="c1d"></p><dl><dt data-i18n="program"></dt><dd data-i18n="c1p"></dd><dt data-i18n="used"></dt><dd data-i18n="c1s"></dd></dl></li>
+        <li><span class="example" data-i18n="example"></span><strong data-i18n="c2t"></strong><p data-i18n="c2d"></p><dl><dt data-i18n="program"></dt><dd data-i18n="c2p"></dd><dt data-i18n="used"></dt><dd data-i18n="c2s"></dd></dl></li>
+        <li><span class="example" data-i18n="example"></span><strong data-i18n="c3t"></strong><p data-i18n="c3d"></p><dl><dt data-i18n="program"></dt><dd data-i18n="c3p"></dd><dt data-i18n="used"></dt><dd data-i18n="c3s"></dd></dl></li>
       </ul>
     </div>
   </section>
 
   <section class="biz white">
     <div class="wrap">
-      <h3 data-i18n="clientsTitle"></h3>
-      <p class="sub" data-i18n="clientsNote"></p>
-      <ul class="logos">
-        <li data-i18n="logoA"></li>
-        <li data-i18n="logoB"></li>
-        <li data-i18n="logoC"></li>
-        <li data-i18n="logoD"></li>
+      <h3 data-i18n="strengthsTitle"></h3>
+      <ul class="services">
+        <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg><strong data-i18n="k1t"></strong><p data-i18n="k1d"></p></li>
+        <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><strong data-i18n="k2t"></strong><p data-i18n="k2d"></p></li>
+        <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></svg><strong data-i18n="k3t"></strong><p data-i18n="k3d"></p></li>
+        <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0M18 8v6M15 11h6"/></svg><strong data-i18n="k4t"></strong><p data-i18n="k4d"></p></li>
       </ul>
     </div>
   </section>
 
-  <section class="biz tint">
+  <section class="biz tint" id="quote-section">
     <div class="wrap">
       <h3 data-i18n="formTitle"></h3>
-      <form class="quote" id="quote">
-        <label><span data-i18n="fCompany"></span><input name="company" autocomplete="organization"></label>
-        <label><span data-i18n="fCountry"></span><input name="country" autocomplete="country-name"></label>
-        <label><span data-i18n="fPeople"></span><input name="people" type="number" min="1"></label>
-        <div class="date" id="datepicker">
+      <form class="quote" id="quote" novalidate>
+        <p class="full hint" data-i18n="reqHint"></p>
+        <label class="req"><span data-i18n="fCompany"></span>
+          <input name="company" autocomplete="organization" required>
+          <small class="error" data-i18n="errRequired" hidden></small>
+        </label>
+        <label class="req"><span data-i18n="fName"></span>
+          <input name="person" autocomplete="name" required>
+          <small class="error" data-i18n="errRequired" hidden></small>
+        </label>
+        <label class="req"><span data-i18n="fEmail"></span>
+          <input name="email" type="email" autocomplete="email" required>
+          <small class="error" data-i18n="errRequired" hidden></small>
+        </label>
+        <label><span data-i18n="fWhatsapp"></span>
+          <input name="whatsapp" type="tel" autocomplete="tel">
+        </label>
+        <label><span data-i18n="fCountry"></span>
+          <input name="country" autocomplete="country-name">
+        </label>
+        <label class="req"><span data-i18n="fPeople"></span>
+          <input name="people" type="number" min="10" required>
+          <small class="error" data-i18n="errRequired" hidden></small>
+        </label>
+        <div class="date req" id="datepicker">
           <span data-i18n="fDate"></span>
           <input name="date" type="hidden">
           <button type="button" class="date-toggle" aria-expanded="false"></button>
           <div class="calendar" hidden></div>
+          <small class="error" data-i18n="errRequired" hidden></small>
         </div>
         <label class="full"><span data-i18n="fPurpose"></span><textarea name="purpose" rows="4"></textarea></label>
         <button class="btn full" data-i18n="contactBtn"></button>

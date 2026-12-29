@@ -1,0 +1,82 @@
+Photo credits
+=============
+
+Unsplash photos: Unsplash License (free for commercial use) - https://unsplash.com/license
+Each was cropped to 3:2, resized to 900x600 and brightness-adjusted.
+
+images/k-dance.jpg
+  Used on : K-Culture / K-Pop Dance Class
+  Author  : Danielle Cerullo (https://unsplash.com/@dncerullo)
+  Source  : https://unsplash.com/photos/women-dancing-near-mirror-3ckWUnaCxzc
+
+images/k-drama.jpg
+  Used on : K-Culture / K-Drama Location Tour
+  Author  : rawkkim (https://unsplash.com/@rawkkim)
+  Source  : https://unsplash.com/photos/empty-street-during-daytime-jQteagM9KEo
+
+images/k-beauty.jpg
+  Used on : K-Culture / K-Beauty Makeover
+  Author  : Shamblen Studios (https://unsplash.com/@shamblenstudios)
+  Source  : https://unsplash.com/photos/pink-and-brown-makeup-brush-set-xwM61TPMlYk
+
+images/k-esports.jpg
+  Used on : K-Culture / E-sports & PC Bang Night
+  Author  : Redd Francisco (https://unsplash.com/@reddfrancisco)
+  Source  : https://unsplash.com/photos/flat-screen-computer-monitor-on-brown-computer-desk-3mWxKnqET3E
+
+images/exp-kimchi.jpg
+  Used on : Experiences / Kimchi Making Class
+  Author  : Portuguese Gravity (https://unsplash.com/@portuguesegravity)
+  Source  : https://unsplash.com/photos/cooked-food-on-stainless-steel-bowl-M_mDgb8guhA
+
+images/exp-cooking.jpg
+  Used on : Experiences / Korean Home Cooking
+  Author  : Vicky Ng (https://unsplash.com/@vickyng)
+  Source  : https://unsplash.com/photos/cooked-food-on-white-ceramic-bowls-diDja86YL_M
+
+images/exp-market.jpg
+  Used on : Experiences / Night Market Food Walk
+  Author  : Vernon Raineil Cenzon (https://unsplash.com/@thevernon)
+  Source  : https://unsplash.com/photos/woman-cooking-street-foods-QAkqxrH6mvc
+
+images/exp-tea.jpg
+  Used on : Experiences / Traditional Tea Ceremony
+  Author  : Content Pixie (https://unsplash.com/@contentpixie)
+  Source  : https://unsplash.com/photos/white-and-brown-ceramic-teapot-on-wooden-tray-m-gqDRzbJLQ
+
+images/exp-hanji.jpg
+  Used on : Experiences / Hanji Craft Workshop
+  Author  : Darien Attridge (https://unsplash.com/@dariendesigns)
+  Source  : https://unsplash.com/photos/hands-cutting-red-fabric-on-a-green-cutting-mat-aTUMeHfa2pk
+
+images/exp-temple.jpg
+  Used on : Experiences / Temple Stay
+  Author  : Jun J (https://unsplash.com/@jjun33)
+  Source  : https://unsplash.com/photos/a-house-with-a-large-tree-in-the-front-UC1KGmaB2IE
+
+images/biz-incentive.jpg
+  Used on : For Business / Incentive Travel
+  Author  : Duy Pham (https://unsplash.com/@miinyuii)
+  Source  : https://unsplash.com/photos/people-holding-shoulders-sitting-on-wall-Cecb0_8Hx-o
+
+images/biz-training.jpg
+  Used on : For Business / Training & Benchmarking
+  Author  : ThisisEngineering (https://unsplash.com/@thisisengineering)
+  Source  : https://unsplash.com/photos/woman-in-white-long-sleeve-shirt-using-black-laptop-computer-ZPeXrWxOjRQ
+
+images/biz-team.jpg
+  Used on : For Business / Team Building
+  Author  : Fiqih Alfarish (https://unsplash.com/@fiqihalfarish)
+  Source  : https://unsplash.com/photos/people-celebrating-outdoors-with-raised-arms-TPh7ygYgphw
+
+images/biz-conference.jpg
+  Used on : For Business / Conference & Event Support
+  Author  : Wan San Yip (https://unsplash.com/@wansan_99)
+  Source  : https://unsplash.com/photos/people-sitting-on-chair-inside-room-ID1yWa1Wpx0
+
+images/business-travelers.webp
+  Used on : For Business / title banner
+  License : CC0 (rawpixel)
+  Source  : https://www.rawpixel.com/image/8733964/photo-image-public-domain-woman-people
+
+Note: the Top 10 tour photos are loaded from Wikimedia Commons; their credits are in the page footer.
