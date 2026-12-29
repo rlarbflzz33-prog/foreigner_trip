@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hello Korea Tours</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@700&family=Playfair+Display:wght@700&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body data-page="index">
@@ -12,14 +14,16 @@
 
 <main>
   <div class="hero" id="hero">
-  <div>
-    <h1 data-i18n="siteName"></h1>
-    <p data-i18n="slogan"></p>
-    <a class="btn" href="tours.html" data-i18n="seeTours"></a>
+    <div class="slides" aria-hidden="true"></div>
+    <div class="hero-text">
+      <span class="eyebrow" data-i18n="welcome"></span>
+      <h1 data-i18n="siteName"></h1>
+      <p data-i18n="slogan"></p>
+    </div>
+    <a class="scroll-cue" href="#recommended"><span data-i18n="scroll"></span><span class="down" aria-hidden="true">↓</span></a>
   </div>
-</div>
 
-  <section>
+  <section id="recommended">
     <div class="wrap">
       <h2 data-i18n="featuredTitle"></h2>
       <p class="sub" data-i18n="featuredSub"></p>

@@ -19,7 +19,7 @@ const UI = {
     kTitle:"K-Culture", kSub:"Step into the world of K-pop, K-drama and K-beauty",
     expTitle:"Traditions & Korean Food", expSub:"Make it, taste it, live it",
     pickDate:"Select a date", prevMonth:"Previous month", nextMonth:"Next month",
-    siteName:"Hello Korea Tours", slogan:"Korea's top 10 sights, guided in your language.", seeTours:"See the tours",
+    siteName:"Hello Korea Tours", slogan:"Korea's top 10 sights, guided in your language.", welcome:"WELCOME TO KOREA", scroll:"Scroll",
     toursTitle:"Top 10 Korea Tours", toursSub:"Hand-picked experiences from Seoul to Jeju",
     sample:"* All tours and prices are sample data for demonstration only.",
     duration:"Duration", includes:"Includes", perPerson:"per person", book:"Book now",
@@ -27,7 +27,7 @@ const UI = {
     why1t:"English-speaking guides", why1d:"Local guides explain the history and stories behind every stop.",
     why2t:"Small groups", why2d:"No more than 10 travelers per tour, so your questions get answered.",
     why3t:"Clear pricing", why3d:"Included items are listed up front, with no surprise fees.",
-    faqTitle:"Frequently Asked Questions",
+    faqTitle:"Frequently Asked Questions", faqSub:"Quick answers before you travel",
     q1:"Can I change my booking?", a1:"Yes. You can change the date once for free up to 48 hours before the tour, subject to availability.",
     q2:"What is the cancellation and refund policy?", a2:"Cancel 72 hours or more before the tour for a full refund, or 24 to 72 hours before for 50%. Within 24 hours, no refund is given.",
     q3:"Where do we meet?", a3:"Each tour meets near a major station or landmark. The exact spot and a map are sent after booking.",
@@ -74,7 +74,7 @@ const UI = {
     kTitle:"K-컬처", kSub:"K팝, K드라마, K뷰티의 세계로",
     expTitle:"전통 문화·한국 음식 체험", expSub:"직접 만들고, 맛보고, 느껴 보세요",
     pickDate:"날짜 선택", prevMonth:"이전 달", nextMonth:"다음 달",
-    siteName:"헬로 코리아 투어", slogan:"한국 명소 Top 10, 당신의 언어로 안내합니다.", seeTours:"투어 보기",
+    siteName:"헬로 코리아 투어", slogan:"한국 명소 Top 10, 당신의 언어로 안내합니다.", welcome:"한국에 오신 것을 환영합니다", scroll:"스크롤",
     toursTitle:"한국 투어 Top 10", toursSub:"서울부터 제주까지 엄선한 여행 상품",
     sample:"* 모든 상품 정보와 가격은 예시용 가상 데이터입니다.",
     duration:"소요 시간", includes:"포함 사항", perPerson:"1인당", book:"예약하기",
@@ -82,7 +82,7 @@ const UI = {
     why1t:"영어 가이드", why1d:"현지 가이드가 장소마다 담긴 역사와 이야기를 들려드립니다.",
     why2t:"소규모 그룹", why2d:"한 팀은 최대 10명이라 궁금한 점을 편하게 물어볼 수 있습니다.",
     why3t:"투명한 가격", why3d:"포함 사항을 미리 안내하며 숨은 비용이 없습니다.",
-    faqTitle:"자주 묻는 질문",
+    faqTitle:"자주 묻는 질문", faqSub:"여행 전에 궁금한 점을 확인하세요",
     q1:"예약을 변경할 수 있나요?", a1:"네. 투어 48시간 전까지 잔여석이 있으면 날짜를 1회 무료로 변경할 수 있습니다.",
     q2:"취소·환불 규정은 어떻게 되나요?", a2:"투어 72시간 전까지 취소하면 전액, 24~72시간 전에는 50%를 환불합니다. 24시간 이내에는 환불되지 않습니다.",
     q3:"집합 장소는 어디인가요?", a3:"투어별로 주요 역이나 랜드마크 근처에서 모입니다. 정확한 위치와 지도는 예약 후 보내드립니다.",
@@ -182,9 +182,9 @@ const EXPERIENCES = [
     ko:["템플스테이","경주","산사에서 하루 동안 마음을 쉬어 가요.","하루","프로그램, 사찰 음식, 숙박",["혼자 여행","커플"]] }
 ];
 
-const imgUrl = t => {
+const imgUrl = (t, width = 960) => {
   const f = encodeURIComponent(t.file.replaceAll(" ", "_"));
-  return `https://upload.wikimedia.org/wikipedia/commons/thumb/${t.path}/${f}/960px-${f}`;
+  return `https://upload.wikimedia.org/wikipedia/commons/thumb/${t.path}/${f}/${width}px-${f}`;
 };
 const pageUrl = t => "https://commons.wikimedia.org/wiki/File:" + encodeURIComponent(t.file.replaceAll(" ", "_"));
 const licenseUrl = l => l === "CC0"
@@ -217,9 +217,12 @@ $("site-header").innerHTML = `<div class="bar">
   <button type="button" class="burger" aria-controls="menu" aria-expanded="false"><span></span></button>
 </div>`;
 
+// Home hero slideshow: Gyeongbokgung, Seongsan Ilchulbong, Gamcheon
+const HERO = ["Gyeongbokgung", "Seongsan", "Gamcheon"].map(name => TOURS.find(t => t.en[0].startsWith(name)));
+
 // Photos shown on this page, so the footer can credit them
 const lists = [...document.querySelectorAll("[data-grid]")].map(el => LISTS[el.dataset.grid]);
-const photos = [...new Set([...($("hero") ? [TOURS[0]] : []), ...lists.flat()])].filter(t => t.file);
+const photos = [...new Set([...($("hero") ? HERO : []), ...lists.flat()])].filter(t => t.file);
 
 $("site-footer").innerHTML = `<p data-i18n="siteName"></p><p data-i18n="sample"></p>` +
   (photos.length ? `<div class="credits"><strong data-i18n="credits"></strong><ul id="credits"></ul></div>` : "");
@@ -263,7 +266,9 @@ function card(t, ui) {
         <p class="price">₩${t.price.toLocaleString("en-US")} <small>${ui.perPerson}</small></p>
         <div class="actions">
           <button type="button" class="btn book">${ui.book}</button>
-          <button type="button" class="btn-cart add-cart" data-id="${t.en[0]}">${ui.addCart}</button>
+          <button type="button" class="icon-cart add-cart" data-id="${t.en[0]}" data-tip="${ui.addCart}" aria-label="${ui.addCart}: ${name}">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11h10.2l2.2-8H6"/><circle cx="9" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg>
+          </button>
         </div>
       </div>
     </div>
@@ -348,8 +353,31 @@ function createPicker(box) {
 
 const picker = $("datepicker") ? createPicker($("datepicker")) : null;
 
-if ($("hero")) $("hero").style.backgroundImage =
-  `linear-gradient(color-mix(in srgb, var(--navy) 55%, transparent),color-mix(in srgb, var(--navy) 55%, transparent)), url("${imgUrl(TOURS[0])}")`;
+if ($("hero")) startSlides($("hero").querySelector(".slides"));
+
+// One photo every 5 seconds: the next fades in over the last while each slowly zooms
+function startSlides(box) {
+  box.innerHTML = HERO.map(t => `<img src="${imgUrl(t, 1920)}" alt="">`).join("");
+  const slides = [...box.children];
+  const calm = matchMedia("(prefers-reduced-motion: reduce)");
+  let current = 0;
+  function show(next) {
+    slides.forEach((img, i) => {
+      img.classList.toggle("prev", i === current && i !== next);
+      img.classList.toggle("on", i === next);
+    });
+    current = next;
+    if (!calm.matches) slides[next].animate([{ transform:"scale(1)" }, { transform:"scale(1.1)" }], { duration:6800, fill:"forwards" });
+  }
+  show(0);
+  setInterval(() => {
+    // skip a photo that has not loaded, so the screen never turns blank
+    for (let step = 1; step < slides.length; step++) {
+      const next = (current + step) % slides.length;
+      if (slides[next].naturalWidth) return show(next);
+    }
+  }, 5000);
+}
 document.querySelectorAll("[data-lang]").forEach(b => b.addEventListener("click", () => {
   lang = b.dataset.lang;
   saveLang(lang);
